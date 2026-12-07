@@ -4,6 +4,7 @@
 		"activities": [
 			{
 				"name": "Get Metadata1",
+				"description": "read the files from source folder",
 				"type": "GetMetadata",
 				"dependsOn": [],
 				"policy": {
