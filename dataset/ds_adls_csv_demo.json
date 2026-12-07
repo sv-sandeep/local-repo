@@ -1,0 +1,36 @@
+{
+	"name": "ds_adls_csv_demo",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureDataLakeStorage2",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"Table_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@concat(toLower(dataset().Table_name),'_',utcNow())",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@toLower(dataset().Table_name)",
+					"type": "Expression"
+				},
+				"fileSystem": "demo-container"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

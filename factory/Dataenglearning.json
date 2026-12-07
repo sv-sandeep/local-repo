@@ -1,0 +1,22 @@
+{
+	"name": "Dataenglearning",
+	"properties": {
+		"globalParameters": {
+			"email_recepient": {
+				"type": "string",
+				"value": "sannuthisandeep@gmail.com"
+			}
+		},
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "15fc591d-8053-48ad-b41b-57f0ed53c108",
+		"tenantId": "4a9b28bd-899a-47be-9310-9e5372f9d8a0"
+	}
+}

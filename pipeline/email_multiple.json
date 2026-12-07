@@ -1,0 +1,130 @@
+{
+	"name": "email_multiple",
+	"properties": {
+		"activities": [
+			{
+				"name": "send_email",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "Set variable1",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"headers": {
+						"Content-Type": "application/json"
+					},
+					"url": "https://prod-30.southindia.logic.azure.com:443/workflows/881fa11f12ab4c7892a8520038e20442/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=XPz0PskBHzlyKy350mfmFPO97Un8zU_mHg0t1WTa0SA",
+					"body": {
+						"value": "@variables('logicapps-body')",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "Set variable1",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "email_subject",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "email_body",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "logicapps-body",
+					"value": {
+						"value": "{\"email_recepient\":\"@{pipeline().parameters.recepient}\",\n  \"subject\":\"@{variables('subject')}\",\n  \"body\":\"@{variables('body')}\"\n}",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "email_subject",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "subject",
+					"value": {
+						"value": "Ingestion completed",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "email_body",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "body",
+					"value": {
+						"value": "The ingestion process has been completed for all the tables below is the status :\n     @{replace(string(pipeline().parameters.table_status),'\"','')}\n\nRun id is - @{pipeline().parameters.Run_Id}     ",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"parameters": {
+			"recepient": {
+				"type": "string"
+			},
+			"table_status": {
+				"type": "array"
+			},
+			"Run_Id": {
+				"type": "string"
+			}
+		},
+		"variables": {
+			"logicapps-body": {
+				"type": "String"
+			},
+			"subject": {
+				"type": "String"
+			},
+			"status": {
+				"type": "String"
+			},
+			"body": {
+				"type": "String"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-04T14:04:43Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}
